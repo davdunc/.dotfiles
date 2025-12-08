@@ -63,35 +63,40 @@
 
 #+end_src
 ** Configure the sync for $dayjob
-#+begin_src conf :tangle ~/.mbsyncrc
+#+begin_src conf :tangle no
+  ;; NOTE: This section is disabled from tangling for security.
+  ;; Copy to ~/.mbsyncrc manually and fill in your work IMAP server details.
   IMAPAccount exchange
-  Host ballard.amazon.com
+  Host your-exchange-server.example.com
   Port 1993
-  User davdunc
-  PassCmd "security find-generic-password -s mu4e-exchange -a davdunc -w"
+  User your-username
+  PassCmd "security find-generic-password -s mu4e-exchange -a your-username -w"
   SSLType IMAPS
   CertificateFile ~/Maildirs/root-certificates.pem
   PipelineDepth 1
 
 #+end_src
-#+begin_src conf :tangle ~/.mbsyncrc
+#+begin_src conf :tangle no
+   ;; Configure manually - see note above
    IMAPStore exchange-remote
    Account exchange
 
 #+end_src
-#+begin_src conf :tangle ~/.mbsyncrc
+#+begin_src conf :tangle no
+  ;; Configure manually - update paths for your work maildir
   MaildirStore exchange-local
-  Path ~/Maildirs/Amazon/
-  Inbox ~/Maildirs/Amazon/INBOX
+  Path ~/Maildirs/Work/
+  Inbox ~/Maildirs/Work/INBOX
   SubFolders Verbatim
   Flatten .
 
 #+end_src
-#+begin_src conf :tangle ~/.mbsyncrc
+#+begin_src conf :tangle no
+  ;; Configure manually
   Channel exchange
   Far :exchange-remote:
   Near :exchange-local:
-  Patterns INBOX INBOX* %!Calendar Sent% Outbox Partners Tasks% Archives* Deleted* !*.sbd !Partners
+  Patterns INBOX INBOX* Sent% Outbox Archives* Deleted*
   Create Near
   Expunge Both
   Sync All
@@ -133,39 +138,36 @@ I am using Mu4e at work. The first configuration will be for my work config and 
 	  mu4e-use-fancy-chars t
 	  mu4e-headers-auto-update t)
 
+    ;; NOTE: The Work context below uses placeholder values.
+    ;; Replace with your actual work email server details.
     (setq mu4e-context
 	  `(,(make-mu4e-context
-	      :name "Amazon"
+	      :name "Work"
 	      :match-func (lambda (msg) (when msg
-					  (string-prefix-p "/Amazon" (mu4e-message-field msg :maildir))))
-	      :leave-func (lambda () (mu4e-message "Leaving Company Message"))
+					  (string-prefix-p "/Work" (mu4e-message-field msg :maildir))))
+	      :leave-func (lambda () (mu4e-message "Leaving Work context"))
 	      :vars '(
-		      (user-full-name . "David Duncan")
-		      (user-mail-address . "davdunc@amazon.com")
-		      (smtpmail-smtp-server . "ballard.amazon.com")
-		      (smtpmail-smtp-service . 1587)
-		      (smtpmail-local-domain . "amazon.com")
+		      (user-full-name . "Your Name")
+		      (user-mail-address . "you@work.example.com")
+		      (smtpmail-smtp-server . "smtp.work.example.com")
+		      (smtpmail-smtp-service . 587)
+		      (smtpmail-local-domain . "work.example.com")
 		      (smtpmail-stream-type . 'starttls)
 		      (smtpmail-queue-dir . "~/Maildirs/exchange/queue/cur")
-		      (smtpmail-smtp-user . "davdunc@amazon.com")
+		      (smtpmail-smtp-user . "you@work.example.com")
 
-		      (mu4e-sent-folder . "/Amazon/Sent Items")
-		      (mu4e-trash-folder . "/Amazon/Trash")
-		      (mu4e-drafts-folder . "/Amazon/Drafts")
-		      (mu4e-refile-folder . "/Amazon/Archive")
+		      (mu4e-sent-folder . "/Work/Sent Items")
+		      (mu4e-trash-folder . "/Work/Trash")
+		      (mu4e-drafts-folder . "/Work/Drafts")
+		      (mu4e-refile-folder . "/Work/Archive")
 
 		      (mu4e-sent-messages-behavior . sent)
 
 		      (mu4e-maildir-shortcuts . (
-						 (:maildir "/Amazon/INBOX"              :key ?i)
-						 (:maildir "/Amazon/INBOX.OS-Partners-Tickets" :key ?t)
-						 (:maildir "/Amazon/INBOX "  :key ?d)
-						 (:maildir "/Amazon/Trash"      :key ?t)
-						 (:maildir "/Amazon/INBOX"   :key ?a)))
-		      ;; ( mu4e-compose-signature  .
-		      ;;   (concat
-		      ;;    "Prof. Alice Derleth\n"
-		      ;;    "Miskatonic University, Dept. of Occult Sciences\n"))
+						 (:maildir "/Work/INBOX"              :key ?i)
+						 (:maildir "/Work/Sent Items"         :key ?s)
+						 (:maildir "/Work/Trash"              :key ?t)
+						 (:maildir "/Work/Archive"            :key ?a)))
 		      ))
 	    ,(make-mu4e-context
 	      :name "Personal"
@@ -189,15 +191,11 @@ I am using Mu4e at work. The first configuration will be for my work config and 
 		      (smtpmail-queue-dir . "~/Maildirs/gmail/queue/cur")
 		      (smtpmail-smtp-user . "davdunc@gmail.com")
 		      (mu4e-maildir-shortcuts . (
-						 (:maildir "/Personal/INBOX"              :key ?i)
-						 (:maildir "/Personal/INBOXfa" :key ?t)
-						 (:maildir "/Personal/INBOX "  :key ?d)
-						 (:maildir "/Personal/Deleted"      :key ?t)
-						 (:maildir "/Personal/Receipts"   :key ?a)))
-	      ;; ( mu4e-compose-signature  .
-		      ;;   (concat
-		      ;;    "Prof. Alice Derleth\n"
-		      ;;    "Miskatonic University, Dept. of Occult Sciences\n"))
+						 (:maildir "/Personal/INBOX"            :key ?i)
+						 (:maildir "/Personal/Sent"             :key ?s)
+						 (:maildir "/Personal/Deleted"          :key ?t)
+						 (:maildir "/Personal/Receipts"         :key ?r)
+						 (:maildir "/Personal/Archive"          :key ?a)))
 		      ))
 	    ,(make-mu4e-context
 	      :name "Hamster"
@@ -212,7 +210,6 @@ I am using Mu4e at work. The first configuration will be for my work config and 
 		      (mu4e-sent-folder . "/Hamster/Sent")
 		      (mu4e-trash-folder . "/Hamster/Deleted")
 		      (mu4e-refile-folder . "/Hamster/Archive")
-		      (smtpmail-mail-address . "the@internethamster.com")
 		      (smtpmail-smtp-server . "smtp.gmail.com")
 		      (smtpmail-starttls-credentials . (("smtp.gmail.com" 587 nil nil)))
 		      (smtpmail-auth-credentials . (expand-file-name "~/.authinfo.gpg"))
@@ -221,16 +218,11 @@ I am using Mu4e at work. The first configuration will be for my work config and 
 		      (smtpmail-stream-type . 'starttls)
 		      (smtpmail-queue-dir . "~/Maildirs/gmail/queue/cur")
 		      (mu4e-maildir-shortcuts . (
-						 (:maildir "/Hamster/INBOX"              :key ?i)
-						 (:maildir "/Hamster/INBOX" :key ?t)
-						 (:maildir "/Hamster/INBOX "  :key ?d)
-						 (:maildir "/Hamster/Deleted"      :key ?t)
-						 (:maildir "/Hamster/Receipts"   :key ?a)))
-		      ;; ( mu4e-compose-signature  .
-		      ;;   (concat
-		      ;;    "Prof. Alice Derleth\n"
-		      ;;    "Miskatonic University, Dept. of Occult Sciences\n"))
-
+						 (:maildir "/Hamster/INBOX"             :key ?i)
+						 (:maildir "/Hamster/Sent"              :key ?s)
+						 (:maildir "/Hamster/Deleted"           :key ?t)
+						 (:maildir "/Hamster/Receipts"          :key ?r)
+						 (:maildir "/Hamster/Archive"           :key ?a)))
 		      ))
 	    ))
 
