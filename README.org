@@ -1,12 +1,26 @@
-#+STARTUP:
-* Files for configuring my working environment in Emacs
+#+STARTUP: showall
+* dotfiles
 
-Currently running GNU Emacs 28.1 on MacOS and 27.2 on Fedora 35
+Editor, shell and Claude Code configuration for my Fedora workstations.
 
-I am using a number of other open users' configurations for help building my own:
-  - Sacha Chua (of course!)
-  - System Crafters: David Wilson
-  - Mike Zamansky
+The machine setup (packages, toolchains, language servers) lives in the private
+=newlaptop= repo. Its =setup-workstation.sh= clones this repo to
+=~/Projects/.dotfiles= and puts these files in place.
 
-and many others around the Internet whom I will add to the list as I am working on the details.
-* Files, tips, and tricks
+* Layout
+
+| Path                              | What it is                                                     | Lives at                                    |
+|-----------------------------------+----------------------------------------------------------------+---------------------------------------------|
+| =emacs/init.el=                   | Emacs: completion, magit, tree-sitter + eglot, claude-code-ide | =~/.config/emacs/init.el= (symlink)         |
+| =shell/environment.d/50-dev.conf= | Session =PATH=, =GOPATH=, =EDITOR=, =COLORTERM=                | =~/.config/environment.d/50-dev.conf= (symlink) |
+| =shell/bashrc.d/dev.sh=           | fnm and direnv hooks, PATH fallback for SSH logins             | =~/.bashrc.d/dev.sh= (symlink)              |
+| =claude/settings.json=            | Claude Code user settings                                      | =~/.claude/settings.json= (*copy*)          |
+| =archive/emacs.d/=                | The earlier literate (org) Emacs config, kept for reference    | not installed                               |
+
+Claude Code settings are copied rather than linked: its sandbox write-protects
+=~/.claude/settings.json=, and a symlink into this repo would get around that.
+
+* Credits
+
+The archived Emacs config drew on configurations shared by Sacha Chua,
+David Wilson (System Crafters), Mike Zamansky and many others.
