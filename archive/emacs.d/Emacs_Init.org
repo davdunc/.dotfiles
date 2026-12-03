@@ -18,7 +18,7 @@
   (add-to-list 'load-path "~/.emacs.d/user_lisp")
   (load (user-login-name))
   (load "personal")
-  (load "messaging")
+  (load "messaging" t)  ; optional: Messaging.org is no longer in this repo
   (load "lsp-mode-config")
   (load "ansible-mode-config")
   (load "magit-mode-config")
