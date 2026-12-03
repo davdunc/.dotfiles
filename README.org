@@ -15,12 +15,12 @@ The machine setup (packages, toolchains, language servers) lives in the private
 | =shell/environment.d/50-dev.conf= | Session =PATH=, =GOPATH=, =EDITOR=, =COLORTERM=                | =~/.config/environment.d/50-dev.conf= (symlink) |
 | =shell/bashrc.d/dev.sh=           | fnm and direnv hooks, PATH fallback for SSH logins             | =~/.bashrc.d/dev.sh= (symlink)              |
 | =claude/settings.json=            | Claude Code user settings                                      | =~/.claude/settings.json= (*copy*)          |
-| =archive/emacs.d/=                | The earlier literate (org) Emacs config, kept for reference    | not installed                               |
 
 Claude Code settings are copied rather than linked: its sandbox write-protects
 =~/.claude/settings.json=, and a symlink into this repo would get around that.
 
 * Credits
 
-The archived Emacs config drew on configurations shared by Sacha Chua,
-David Wilson (System Crafters), Mike Zamansky and many others.
+An earlier literate (org) Emacs config, in this repo's history before
+2026-12-03, drew on configurations shared by Sacha Chua, David Wilson
+(System Crafters), Mike Zamansky and many others.

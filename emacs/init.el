@@ -1,5 +1,12 @@
 ;;; init.el --- Emacs config -*- lexical-binding: t; -*-
 
+;;;; Startup and language-server performance
+;; Collect garbage rarely while starting up, then go back to the default.
+(setq gc-cons-threshold (* 100 1024 1024))
+(add-hook 'emacs-startup-hook (lambda () (setq gc-cons-threshold 800000)))
+;; Read language-server output in 1 MB chunks (eglot sends large JSON replies).
+(setq read-process-output-max (* 1024 1024))
+
 ;;;; Package archives
 (require 'package)
 (add-to-list 'package-archives '("melpa" . "https://melpa.org/packages/") t)
@@ -21,6 +28,7 @@
       require-final-newline t)
 (make-directory (locate-user-emacs-file "auto-save/") t)
 (setq-default indent-tabs-mode nil)
+(put 'downcase-region 'disabled nil)    ; C-x C-l without the confirmation prompt
 
 (load-theme 'modus-vivendi t)
 (when (find-font (font-spec :family "Source Code Pro"))
@@ -86,6 +94,18 @@
   (global-treesit-auto-mode))
 
 (use-package erlang)
+
+;; Ansible (Fedora infrastructure): turn on ansible-mode for YAML files in a
+;; project with an ansible.cfg, except inventory files. treesit-auto opens
+;; YAML in yaml-ts-mode, so hook both modes.
+(use-package ansible
+  :preface
+  (defun my/maybe-enable-ansible ()
+    (let ((name (or buffer-file-name default-directory)))
+      (when (and (locate-dominating-file name "ansible.cfg")
+                 (not (string-match-p "inventory\\.ya?ml\\'" name)))
+        (ansible-mode 1))))
+  :hook ((yaml-mode yaml-ts-mode) . my/maybe-enable-ansible))
 
 (use-package eglot
   :ensure nil
