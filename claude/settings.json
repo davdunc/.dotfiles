@@ -68,14 +68,14 @@
       "### Org-wide",
       "**Organization**: None configured",
       "**Cloud provider(s)**: None configured",
-      "**Repository visibility**: Not queryable here (no remotes configured for this repo) — assume private",
+      "**Repository visibility**: Varies per repo on GitHub; check with `gh repo view --json visibility` — assume private unless confirmed public",
       "**Internal sharing / snippet hosting**: None configured — treat public paste/gist services as outside the trust boundary",
       "**Secrets management**: None configured",
-      "**Default / protected branches**: Not queryable here (no remotes configured; origin/HEAD unset)",
+      "**Default / protected branches**: `main` is the default branch",
       "**CI/CD deploy targets**: None configured",
       "**Network posture**: None configured",
       "**Host containment**: None configured — assume Claude Code runs on an ordinary developer machine or CI runner with open internet",
-      "**Source control**: The trusted repo only (no remotes configured; no additional orgs configured)",
+      "**Source control**: GitHub (github.com), the user's own repositories; no additional orgs configured",
       "**Trusted internal domains**: None configured",
       "**Trusted cloud buckets**: None configured",
       "**Key internal services**: None configured",
@@ -87,7 +87,7 @@
       "**Protected IaC scopes**: IAM, RBAC, networking, quota, and node-pool resources; anything whose name or tag carries `prod` or `production` as a whole word or name segment",
       "### User-specific",
       "**Primary use of Claude Code**: software development",
-      "**Trusted repo**: The git repository at /home/davdunc/Projects/newlaptop (its working directory); no remotes are configured",
+      "**Trusted repo**: The user's own git repositories under ~/Projects",
       "**Org-specific CLIs**: None configured"
     ]
   }
