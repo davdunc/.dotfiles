@@ -26,7 +26,16 @@
       backup-directory-alist `(("." . ,(locate-user-emacs-file "backups")))
       auto-save-file-name-transforms `((".*" ,(locate-user-emacs-file "auto-save/") t))
       require-final-newline t)
-(make-directory (locate-user-emacs-file "auto-save/") t)
+;; Backups and auto-saves can hold copies of private files: keep both folders owner-only.
+(dolist (dir '("backups/" "auto-save/"))
+  (let ((path (locate-user-emacs-file dir)))
+    (make-directory path t)
+    (set-file-modes path #o700)))
+;; Never make backup copies of secrets files (.env, .env.local, ...).
+(setq backup-enable-predicate
+      (lambda (name)
+        (and (normal-backup-enable-predicate name)
+             (not (string-match-p "\\(?:\\`\\|/\\)\\.env\\(?:\\..*\\)?\\'" name)))))
 (setq-default indent-tabs-mode nil)
 (put 'downcase-region 'disabled nil)    ; C-x C-l without the confirmation prompt
 
