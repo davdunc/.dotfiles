@@ -8,8 +8,8 @@ statement here false, update the statement in the same commit.
 
 ## Scope
 
-This repo holds editor, shell and Claude Code configuration for Fedora workstations, and
-the `Makefile` that puts it in place.
+This repo holds editor, shell and Claude Code configuration for Fedora workstations, an AWS
+config template, and the `Makefile` that puts them in place.
 
 | Concern | Where it lives |
 |---|---|
@@ -44,6 +44,11 @@ the `Makefile` that puts it in place.
 | `shell/environment.d/50-dev.conf` | `~/.config/environment.d/50-dev.conf` | symlink |
 | `shell/bashrc.d/dev.sh` | `~/.bashrc.d/dev.sh` | symlink |
 | `claude/settings.json` | `~/.claude/settings.json` | copy |
+| `aws/config.example` | `~/.aws/config` | copy, only if there is none |
+
+The AWS file is a template with placeholder values. The real start URL, account IDs and
+roles go only in `~/.aws/config` (rule 3). It is not symlinked, because an AWS config can run
+commands (`credential_process`) and sandboxed commands can write to this repo.
 
 Symlinks are absolute. The `Makefile` is the only code that defines these locations.
 
@@ -55,13 +60,15 @@ named `<file>.<YYYYmmddHHMMSS>`.
 | Target | Must do |
 |---|---|
 | `help` (default) | List the targets. |
-| `install` | Run `link`, then `claude`. |
+| `install` | Run `link`, then `claude`, then `aws`. |
 | `link` | For each symlink: leave it if it is already correct; otherwise move whatever is at the target to the backups, then link. Create missing parent directories. |
 | `claude` | Stop if the repo's JSON is invalid. Do nothing if the live file is identical. Otherwise print the diff, back up the live file, and copy. Does not ask for confirmation. |
+| `aws` | Do nothing if `~/.aws/config` exists, whatever it contains. Otherwise copy the template with mode `600`, creating `~/.aws` with mode `700` if missing. |
 | `diff` | Show what `claude` would change. Changes nothing; succeeds whether or not there are differences. |
-| `check` | Validate the JSON, and confirm every link and the copy. Changes nothing; fails if anything is wrong. |
+| `check` | Validate the JSON, confirm every link and the Claude copy, and confirm `~/.aws/config` exists. Changes nothing; fails if anything is wrong. |
 
-`claude` writes a file the sandbox protects, so a person runs it, not Claude.
+`claude` and `aws` write files the sandbox protects, so a person runs them, not Claude. The
+sandbox also hides `~/.aws`, so `check` reports that file as missing when Claude runs it.
 
 ## Shell
 
