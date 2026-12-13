@@ -142,7 +142,15 @@
 (add-hook 'go-ts-mode-hook   #'my/eglot-format-on-save)
 (add-hook 'rust-ts-mode-hook #'my/eglot-format-on-save)
 
-;;;; Terminal backend for claude-code-ide (needs libvterm-devel + cmake)
+;;;; Terminal backend for claude-code-ide
+;; The first session asks how to get ghostel's native module (building it needs zig).
+(use-package ghostel
+  :custom
+  ;; Outside the package directory, so package updates don't delete it.
+  (ghostel-module-directory (locate-user-emacs-file "ghostel/")))
+
+;; Fallback: set `claude-code-ide-terminal-backend' to `vterm'.
+;; Needs libvterm-devel + cmake.
 (use-package vterm
   :custom
   (vterm-always-compile-module t)
@@ -153,6 +161,7 @@
   :vc (:url "https://github.com/manzaltu/claude-code-ide.el" :rev :newest)
   :bind ("C-c C-'" . claude-code-ide-menu)
   :demand t                             ; load at startup so the auto-start hook works
+  :custom (claude-code-ide-terminal-backend 'ghostel)
   :config
   (claude-code-ide-emacs-tools-setup))
 

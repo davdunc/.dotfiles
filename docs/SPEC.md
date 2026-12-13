@@ -136,8 +136,12 @@ grammar. `eglot` starts automatically:
 `ansible-mode` turns on for YAML files under a directory with an `ansible.cfg`, except
 inventory files.
 
-**Claude Code:** `claude-code-ide` from GitHub (not MELPA) on `vterm`, with its Emacs tools
-enabled. `my/claude-auto-start-mode`, on by default, starts a session the first time a
+**Claude Code:** `claude-code-ide` from GitHub (not MELPA) on `ghostel`, with its Emacs tools
+enabled. `ghostel` needs a native module, kept in `ghostel/` in the Emacs directory so
+package updates don't delete it. It must ask before downloading or building the module.
+`vterm` stays installed as the fallback backend.
+
+`my/claude-auto-start-mode`, on by default, starts a session the first time a
 project file is opened. It must not start one:
 
 - in batch mode, or for a remote file
