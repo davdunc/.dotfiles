@@ -19,6 +19,8 @@ The machine setup (packages, toolchains, language servers) lives in the private
 Claude Code settings are copied rather than linked: its sandbox write-protects
 =~/.claude/settings.json=, and a symlink into this repo would get around that.
 
+[[file:docs/SPEC.md][docs/SPEC.md]] describes what each file must do and the rules changes have to keep.
+
 * Installing
 
 Run =make install= from this directory to put everything in place. It is safe to
