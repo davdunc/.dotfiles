@@ -173,6 +173,8 @@ User-level settings, so they apply to every project.
 | `sandbox.excludedCommands` | `podman *`, `git push *`, `qemu-system-x86_64 *` | Rootless Podman can't nest in bubblewrap; pushes need SSH and the hidden key; QEMU needs `/dev/kvm`, which no sandbox setting can expose |
 | `sandbox.filesystem.allowRead` | `~/.ssh` | `known_hosts` and SSH config |
 | `hooks.Notification` | `notify-send` | The terminals used show no notification of their own |
+| `enabledPlugins` | `aws-core` and `aws-agents`, from `claude-plugins-official` | AWS skills and tools |
+| `extraKnownMarketplaces` | `davdunc/davdunc-plugins` on GitHub | Public marketplace for personal plugins |
 | `theme` | `dark` | |
 | `autoMode.environment` | Generic description of the machine | Context for auto mode; keep it free of private details (rule 3) |
 

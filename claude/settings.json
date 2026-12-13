@@ -1,6 +1,5 @@
 {
   "permissions": {
-    "defaultMode": "auto",
     "allow": [
       "Bash(git status *)",
       "Bash(git diff *)",
@@ -41,16 +40,8 @@
     "deny": [
       "Read(~/.ssh/id_*)",
       "Read(~/.config/gh/hosts.yml)"
-    ]
-  },
-  "sandbox": {
-    "enabled": true,
-    "autoAllowBashIfSandboxed": true,
-    "failIfUnavailable": true,
-    "excludedCommands": ["podman *", "git push *", "qemu-system-x86_64 *"],
-    "filesystem": {
-      "allowRead": ["~/.ssh"]
-    }
+    ],
+    "defaultMode": "auto"
   },
   "hooks": {
     "Notification": [
@@ -63,6 +54,33 @@
           }
         ]
       }
+    ]
+  },
+  "enabledPlugins": {
+    "aws-core@claude-plugins-official": true,
+    "aws-agents@claude-plugins-official": true
+  },
+  "extraKnownMarketplaces": {
+    "davdunc-plugins": {
+      "source": {
+        "source": "github",
+        "repo": "davdunc/davdunc-plugins"
+      }
+    }
+  },
+  "sandbox": {
+    "enabled": true,
+    "failIfUnavailable": true,
+    "autoAllowBashIfSandboxed": true,
+    "filesystem": {
+      "allowRead": [
+        "~/.ssh"
+      ]
+    },
+    "excludedCommands": [
+      "podman *",
+      "git push *",
+      "qemu-system-x86_64 *"
     ]
   },
   "theme": "dark",
