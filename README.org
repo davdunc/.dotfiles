@@ -19,6 +19,28 @@ The machine setup (packages, toolchains, language servers) lives in the private
 Claude Code settings are copied rather than linked: its sandbox write-protects
 =~/.claude/settings.json=, and a symlink into this repo would get around that.
 
+* Installing
+
+Run =make install= from this directory to put everything in place. It is safe to
+run again: files already in place are left alone, and anything it replaces is
+saved in =~/.local/share/dotfile-backups/= first.
+
+| Command        | What it does                                                       |
+|----------------+--------------------------------------------------------------------|
+| =make install= | =make link= and =make claude=                                      |
+| =make link=    | Create the symlinks                                                |
+| =make claude=  | Show the diff, back up the live Claude settings, copy the repo's   |
+| =make diff=    | Show what =make claude= would change                               |
+| =make check=   | Validate the JSON and confirm everything is in place               |
+
+Edits to the symlinked files apply directly. After changing
+=claude/settings.json=, run =make claude=. It replaces the live file, so if
+Claude Code has changed settings there, check =make diff= and copy anything worth
+keeping into the repo first.
+
+Run these in your own terminal: Claude Code's sandbox blocks writes to the live
+settings.
+
 * Credits
 
 An earlier literate (org) Emacs config, in this repo's history before
