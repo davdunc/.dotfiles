@@ -204,3 +204,4 @@ t=$(mktemp -d); HOME=$t make install; HOME=$t make install; HOME=$t make check
 | G2 | `claude-code-ide` follows its newest commit, and other packages are unpinned, so a new machine can get different versions. | Pin revisions if a break happens |
 | G3 | `make claude` replaces live settings without asking, including changes Claude Code made itself. The backup is the only safeguard. | Run `make diff` first; add a prompt if this bites |
 | G4 | Auto-start relies on private `claude-code-ide-mcp-` functions, which an update can break. | Use a public API if one appears |
+| G5 | `ghostel`'s native module is a prebuilt download that `ghostel` does not check against a checksum. No RPM was found (December 2026), and Fedora 45's zig 0.16 is too old to build it. | On Fedora 46, which has zig 0.17, look for an RPM again, or package one built from source |
