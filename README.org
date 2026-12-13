@@ -15,6 +15,7 @@ The machine setup (packages, toolchains, language servers) lives in the private
 | =shell/environment.d/50-dev.conf= | Session =PATH=, =GOPATH=, =EDITOR=, =COLORTERM=                | =~/.config/environment.d/50-dev.conf= (symlink) |
 | =shell/bashrc.d/dev.sh=           | fnm and direnv hooks, PATH fallback for SSH logins             | =~/.bashrc.d/dev.sh= (symlink)              |
 | =claude/settings.json=            | Claude Code user settings                                      | =~/.claude/settings.json= (*copy*)          |
+| =aws/config.example=              | Template for AWS single sign-on profiles                       | =~/.aws/config= (*copy*, only if there is none) |
 
 Claude Code settings are copied rather than linked: its sandbox write-protects
 =~/.claude/settings.json=, and a symlink into this repo would get around that.
@@ -29,9 +30,10 @@ saved in =~/.local/share/dotfile-backups/= first.
 
 | Command        | What it does                                                       |
 |----------------+--------------------------------------------------------------------|
-| =make install= | =make link= and =make claude=                                      |
+| =make install= | =make link=, =make claude= and =make aws=                          |
 | =make link=    | Create the symlinks                                                |
 | =make claude=  | Show the diff, back up the live Claude settings, copy the repo's   |
+| =make aws=     | Copy the AWS config template, if you have no AWS config yet        |
 | =make diff=    | Show what =make claude= would change                               |
 | =make check=   | Validate the JSON and confirm everything is in place               |
 
@@ -42,6 +44,10 @@ keeping into the repo first.
 
 Run these in your own terminal: Claude Code's sandbox blocks writes to the live
 settings.
+
+On a new machine, put your real AWS start URL, account IDs and roles in
+=~/.aws/config=, then sign in with =aws sso login --sso-session NAME=. Don't put
+them in =aws/config.example=: this repo is public.
 
 * Emacs terminal for Claude Code
 

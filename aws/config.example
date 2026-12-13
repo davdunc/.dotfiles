@@ -1,0 +1,17 @@
+# Template for ~/.aws/config. "make aws" copies it there if you have no config yet.
+# Fill in the real values in ~/.aws/config, never here: this repo is public.
+#
+# Sign in with: aws sso login --sso-session my-sso
+
+[sso-session my-sso]
+sso_start_url = https://YOUR-DIRECTORY.awsapps.com/start
+sso_region = us-east-2
+sso_registration_scopes = sso:account:access
+
+# One profile per account. Use it with: aws --profile example ...
+[profile example]
+sso_session = my-sso
+sso_account_id = 000000000000
+sso_role_name = YOUR-ROLE
+region = us-east-2
+output = json
