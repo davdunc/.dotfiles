@@ -47,7 +47,10 @@
     "enabled": true,
     "autoAllowBashIfSandboxed": true,
     "failIfUnavailable": true,
-    "excludedCommands": ["podman *"]
+    "excludedCommands": ["podman *"],
+    "filesystem": {
+      "allowRead": ["~/.ssh"]
+    }
   },
   "hooks": {
     "Notification": [
