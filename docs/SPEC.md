@@ -99,6 +99,8 @@ One file, for Emacs 31. Packages come from GNU ELPA, NonGNU ELPA and MELPA throu
   line numbers in code buffers.
 - Spaces, not tabs. Final newline on save. No bell, no lock files.
 - Customize writes to `custom.el`, not `init.el`.
+- The missing `lexical-binding` warning is silenced only for Fedora's `cmake-init.el` and
+  `erlang-init.el`, by full path. It must still show for any other file.
 - Backups and auto-saves go to `backups/` and `auto-save/` in the Emacs directory, both
   mode `700`. `.env` and `.env.*` files are never backed up.
 - On: `recentf`, `savehist`, `save-place`, `global-auto-revert`, `electric-pair`,

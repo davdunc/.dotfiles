@@ -7,6 +7,15 @@
 ;; Read language-server output in 1 MB chunks (eglot sends large JSON replies).
 (setq read-process-output-max (* 1024 1024))
 
+;;;; Known warnings from Fedora packages
+;; These packaged startup files lack the `lexical-binding' cookie Emacs looks for.
+;; Silence only these two, so the warning still shows for other files.
+(require 'warnings)
+(dolist (file '("cmake-init.el" "erlang-init.el"))
+  (add-to-list 'warning-suppress-log-types
+               (list 'files 'missing-lexbind-cookie
+                     (concat "/usr/share/emacs/site-lisp/site-start.d/" file))))
+
 ;;;; Package archives
 (require 'package)
 (add-to-list 'package-archives '("melpa" . "https://melpa.org/packages/") t)
