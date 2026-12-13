@@ -143,8 +143,7 @@
 (add-hook 'rust-ts-mode-hook #'my/eglot-format-on-save)
 
 ;;;; Terminal backend for claude-code-ide
-;; The first session asks how to get ghostel's native module: download it.
-;; Building it needs zig 0.17; Fedora 45 has 0.16.
+;; The first session asks how to get ghostel's native module; see README.org.
 (use-package ghostel
   :custom
   ;; Outside the package directory, so package updates don't delete it.

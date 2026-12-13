@@ -47,9 +47,8 @@ settings.
 
 Claude Code sessions in Emacs run in =ghostel=. The first session asks how to get
 its native module: press =d= to download the prebuilt one. Building it with =c=
-needs =zig= 0.17, and Fedora 45 has 0.16, so that fails there. No RPM of =ghostel=
-was found. The module is kept in =~/.config/emacs/ghostel/=. To fetch it again, run
-=M-x ghostel-download-module=.
+needs =zig= 0.17.x; check yours with =zig version=. The module is kept in
+=~/.config/emacs/ghostel/=. To fetch it again, run =M-x ghostel-download-module=.
 
 The download is not checked against a checksum. To check it yourself, compare
 =sha256sum ~/.config/emacs/ghostel/ghostel-module.so= with the one listed for
