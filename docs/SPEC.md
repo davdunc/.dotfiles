@@ -157,7 +157,7 @@ User-level settings, so they apply to every project.
 | `sandbox.enabled` | `true` | |
 | `sandbox.autoAllowBashIfSandboxed` | `true` | The sandbox is the safety net |
 | `sandbox.failIfUnavailable` | `true` | Never run unsandboxed silently |
-| `sandbox.excludedCommands` | `podman *`, `git push *` | Rootless Podman can't nest in bubblewrap; pushes need SSH and the hidden key |
+| `sandbox.excludedCommands` | `podman *`, `git push *`, `qemu-system-x86_64 *` | Rootless Podman can't nest in bubblewrap; pushes need SSH and the hidden key; QEMU needs `/dev/kvm`, which no sandbox setting can expose |
 | `sandbox.filesystem.allowRead` | `~/.ssh` | `known_hosts` and SSH config |
 | `hooks.Notification` | `notify-send` | The terminals used show no notification of their own |
 | `theme` | `dark` | |

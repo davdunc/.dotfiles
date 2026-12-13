@@ -47,7 +47,7 @@
     "enabled": true,
     "autoAllowBashIfSandboxed": true,
     "failIfUnavailable": true,
-    "excludedCommands": ["podman *", "git push *"],
+    "excludedCommands": ["podman *", "git push *", "qemu-system-x86_64 *"],
     "filesystem": {
       "allowRead": ["~/.ssh"]
     }
